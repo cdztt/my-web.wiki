@@ -7,3 +7,12 @@ Welcome to the my-web wiki!
 #### 缝合怪
 我感觉我的网站就是一个缝合怪，是一个SPA（单页应用）和SSR的混合物。虽然我用了ssr，首页和几个子页面是从服务器路由得到的html响应，但是网站数据依然是从客户端发送http请求得到的。也就是说，从服务器下载了html却没有包含数据，传了一个空壳html给客户端，客户端在渲染组件的时候再通过useEffect + fetch去请求服务器资源。这就是一个表面的ssr，并没有什么实质意义，因为并没有拥有ssr的优势。真正的ssr会把服务器数据和html一起传给客户端，这样就省去了客户端的一部分网络请求。这可能要涉及服务端的状态管理，以后再去看吧。
 
+
+要问我整这个网站最头疼的是什么，答案是esm和cjs的处理。
+
+我总结了一下，在esm里可以用import导入esm和cjs，而在cjs里只能用require导入cjs而*不能*导入esm。
+
+如果要在cjs里导入esm那只能用import()动态导入。
+
+还有一个需要理清的就是default导出和named导出。记住：一，import foo from './foo'这条语句是import { default as foo } from './foo'的另一种形式（语法糖）。二，import * as foo from './foo'是把default和named组合包装成一个对象由foo引用。
+
