@@ -3,9 +3,13 @@ Welcome to the my-web wiki!
 一开始使用的是react-dom/server的renderToString，后来在做代码分离的时候使用了React.lazy和Suspense，但是浏览器报错了，错误提示告诉我如果使用lazy和Suspense那么必须使用renderToPipeableStream。还好有详尽的[文档](https://github.com/reactwg/react-18/discussions/37)，看完之后我最大的感受是，外国“憨憨”又讲了很多很多额外的知识，真是收获很多，连为什么使用hydrate这个单词都做了解释，大概意思是：
 > 服务器响应的html是干的，浏览器接收到之后把javascript事件处理程序给hydrate（水合）进去。
 
+---
+
 顺着示例代码成功的使用了lazy和Suspense，浏览器在加载的时候出现了Loading，表示起作用了，但是网页加载时间还是很长。看了下devTools，首页要加载的东西超过1M，webpack提示我有几个几百K上M的包，但是我整不来了，等以后积累了更多经验再来看吧。
 
 我的网站就是一个缝合怪，是一个spa（单页应用）和ssr的混合物。虽然我用了ssr，首页和几个子页面是从服务器路由得到的html响应，但是网站数据依然是从客户端发送http请求得到的。也就是说，从服务器下载了html却没有包含数据，传了一个空壳html给客户端，客户端在渲染组件的时候再通过`useEffect` + `fetch`去请求服务器资源。这就是一个表面的ssr，并没有什么实质意义，因为并没有拥有ssr的优势。真正的ssr会把服务器数据和html一起传给客户端，这样就省去了客户端的一部分网络请求。这可能要涉及服务端的状态管理，以后再去看吧。
+
+---
 
 ### esm & cjs
 要问我整这个网站最头疼的是什么，答案是esm和cjs的处理。
@@ -13,6 +17,8 @@ Welcome to the my-web wiki!
 还有一个需要理清的就是default导出和named导出。记住：
 1. import foo from './foo'这条语句是import { default as foo } from './foo'的另一种形式（语法糖）。
 1. import * as foo from './foo'是把default和named组合包装成一个对象由foo引用。
+
+---
 
 ### vite & webpack
 这个网站源码有2个branch，一个用的vite，一个用的webpack。用vite的版本几乎没有任何手动配置，代码写写就直接打包了，打包了之后一看能用，那就表示行了。而用webpack的版本，每一步都要查阅文档做配置，直到最后能用中间要经历很多，当然了做过两次之后就熟悉了。
