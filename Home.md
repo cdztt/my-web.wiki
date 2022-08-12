@@ -19,4 +19,4 @@ Welcome to the my-web wiki!
 ---
 
 ### vite & webpack
-这个网站源码有2个branch，一个用的vite，一个用的webpack。用vite的版本几乎没有任何手动配置，代码写写就直接打包了，打包之后就能用了。而用webpack的版本，每一步都要查阅文档做配置，直到最后能用中间要经历很多。
+这个网站源码有2个branch，一个用的vite，一个用的webpack。用vite的版本几乎没有任何手动配置，直接打包就能用。而用webpack的版本，每一步都要查阅文档做配置。
