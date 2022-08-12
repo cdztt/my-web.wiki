@@ -1,7 +1,7 @@
 Welcome to the my-web wiki!
 ### 关于服务端渲染
 一开始使用的是react-dom/server的renderToString，后来在做代码分离的时候使用了React.lazy和Suspense，但是浏览器报错了，错误提示告诉我如果使用lazy和Suspense那么必须使用renderToPipeableStream。还好有详尽的[文档](https://github.com/reactwg/react-18/discussions/37)，看完之后我最大的感受是，外国“憨憨”又讲了很多很多额外的知识，真是收获很多，连为什么使用hydrate这个单词都做了解释，大概意思是：
-> 服务器响应的html是干的，浏览器接收到之后把javascript事件处理程序给hydrate（水合）进去。
+> 服务器响应的html是"干"的，浏览器接收到之后把javascript事件处理程序给hydrate（水合）进去。
 
 顺着示例代码成功的使用了lazy和Suspense，浏览器在加载的时候出现了Loading，表示起作用了，但是网页加载时间还是很长。看了下devTools，首页要加载的东西超过1M，webpack提示我有几个几百K上M的包，但是我整不来了，等以后积累了更多经验再来看吧。
 
