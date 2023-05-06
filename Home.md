@@ -4,6 +4,8 @@ Welcome to the my-web wiki!
 现在我对SSR有了更深的理解，这个网站首页所需要的用户信息就是从服务器端获得的，首屏加载少了一次客户端的网络请求。但是依然有问题，比如服务端的状态管理等，很多细节经不起推敲，再深入下去还有缓存的问题。session的状态是存储在localStorage还是database以减少网络请求和数据库访问的次数，怎么做最好，这些答案都不清晰。
 总之，服务端渲染的一些信息可以通过<script>标签赋值给window对象的属性，然后在客户端读取这个属性，实现了从服务端到客户端的信息传递。
 
+---
+
 ### 关于服务端渲染
 一开始使用的是react-dom/server的renderToString，后来在做代码分离的时候使用了React.lazy和Suspense，但是浏览器报错了，错误提示告诉我如果使用lazy和Suspense那么必须使用renderToPipeableStream。还好有详尽的[文档](https://github.com/reactwg/react-18/discussions/37)，看完之后我最大的感受是，外国“憨憨”又讲了很多很多额外的知识，真是收获很多，连为什么使用hydrate这个单词都做了解释，大概意思是：
 > 服务器响应的html是"干"的，浏览器接收到之后把javascript事件处理程序给hydrate（水合）进去。
